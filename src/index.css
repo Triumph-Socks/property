@@ -1,1 +1,128 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Instrument Sans", ui-sans-serif, sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+
+  --color-mist: #edf1ee;
+  --color-paper: #fbfcfb;
+  --color-ink: #10201a;
+  --color-pine: #12382c;
+  --color-pine-deep: #0c2a20;
+  --color-line: #dbe4de;
+  --color-fern: #178a5b;
+  --color-mint: #e2f1e9;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background: rgba(23, 138, 91, 0.25);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.card {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 0.9rem;
+  box-shadow: 0 1px 2px rgba(16, 32, 26, 0.05);
+}
+
+.inp {
+  width: 100%;
+  border-radius: 0.6rem;
+  border: 1px solid var(--color-line);
+  background: rgba(255, 255, 255, 0.75);
+  padding: 0.62rem 0.8rem;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.inp:focus {
+  border-color: var(--color-fern);
+  box-shadow: 0 0 0 3px rgba(23, 138, 91, 0.16);
+}
+.inp::placeholder {
+  color: #94a3b8;
+}
+
+.label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #64748b;
+  margin-bottom: 0.4rem;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.bg-dots {
+  background-image: radial-gradient(rgba(18, 56, 44, 0.08) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+
+.bg-dots-light {
+  background-image: radial-gradient(rgba(167, 243, 208, 0.1) 1px, transparent 1.3px);
+  background-size: 20px 20px;
+}
+
+.receipt-edge {
+  background-image: linear-gradient(90deg, var(--color-line) 55%, transparent 45%);
+  background-size: 10px 1px;
+  background-repeat: repeat-x;
+  height: 1px;
+}
+
+#print-root {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #fdfdfc;
+  }
+  .app-root {
+    display: none !important;
+  }
+  #print-root {
+    display: block !important;
+  }
+}
+
+@page {
+  margin: 14mm;
+}
